@@ -7,7 +7,7 @@ let package = Package(
     name: "free",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Free Macro", targets: ["Free Macro"])
+        .library(name: "Free", targets: ["Free"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
@@ -15,28 +15,21 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
-        .target(
-            name: "Free Macro Core",
+        .macro(
+            name: "Free Macro",
             dependencies: [
                 .product(name: "Type Algebra Syntax", package: "algebra"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Free Macro Plugin",
-            dependencies: [
-                .target(name: "Free Macro Core"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
-        .target(name: "Free Macro", dependencies: [.target(name: "Free Macro Plugin")]),
+        .target(name: "Free", dependencies: [.target(name: "Free Macro")]),
         .testTarget(
-            name: "Free Macro Tests",
+            name: "Free Tests",
             dependencies: [
-                .product(name: "Functor Base Macro", package: "functor"), .target(name: "Free Macro"),
+                .product(name: "Functor Base Macro", package: "functor"), .target(name: "Free"),
             ]
         ),
     ],

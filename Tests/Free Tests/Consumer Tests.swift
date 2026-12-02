@@ -1,4 +1,4 @@
-import Free_Macro
+import Free
 import Functor_Base_Macro
 import Testing
 
