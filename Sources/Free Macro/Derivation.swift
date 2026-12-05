@@ -1,6 +1,6 @@
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Type_Algebra_Syntax
+import Algebra_Shape_Macro_Support
 
 public enum Derivation {}
 
@@ -10,17 +10,17 @@ extension Derivation {
     }
 
     private static func derive(_ declaration: EnumDeclSyntax) throws -> [DeclSyntax] {
-        let variable = Type.Variable("Recursion")
-        let layer = try Type.Syntax.Recursion.polynomial(of: declaration, variable: variable)
-        let carrier = try Type.Recursion.free(layer: layer.expression, variable: variable, returning: .atom(.init("Value")))
+        let variable = Algebra.Shape.Variable("Recursion")
+        let layer = try Algebra.Shape.Syntax.Recursion.polynomial(of: declaration, variable: variable)
+        let carrier = try Algebra.Shape.Recursion.free(layer: layer.expression, variable: variable, returning: .atom(.init("Value")))
 
-        let representation = Type.Syntax.Interpretation(
+        let representation = Algebra.Shape.Syntax.Interpretation(
             atoms: [.init("Value"): TypeSyntax(stringLiteral: "Value")],
             representations: [layer.expression: TypeSyntax(stringLiteral: "Base<Free<Value>>")]
         )
-        let access = Type.Syntax.Recursion.access(of: declaration)
+        let access = Algebra.Shape.Syntax.Recursion.access(of: declaration)
 
-        guard case .sum(let alternatives) = carrier.body else { throw Type.Failure("free carrier requires a sum") }
+        guard case .sum(let alternatives) = carrier.body else { throw Algebra.Shape.Failure("free carrier requires a sum") }
         let cases = try zip(["pure", "suspend"], alternatives).map {
             "case \($0)(\(try representation.type($1)))"
         }.joined(separator: "\n")

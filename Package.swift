@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "Free", targets: ["Free"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
+        .package(url: "https://github.com/rule-codes/algebra", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/rule-codes/functor", branch: "main"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
@@ -18,7 +18,7 @@ let package = Package(
         .macro(
             name: "Free Macro",
             dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
