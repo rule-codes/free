@@ -1,6 +1,6 @@
 # free
 
-Use this package when you have a recursive enum and need to build terms over its shape that may also hold values of your choosing, so that you can substitute into them and interpret them: an expression tree with holes, or a program over a command set that has not run yet. Apply `@Free` together with `@FunctorBase` from swift-functor to the enum, then start from the generated nested `Free<Value>`. Use swift-cofree instead to attach an annotation to every layer rather than leaving values at the leaves.
+Use this package when you have a recursive enum and need to build terms over its shape that may also hold values of your choosing, so that you can substitute into them and interpret them: an expression tree with holes, or a program over a command set that has not run yet. Apply `@Free` together with `@FunctorBase` from functor to the enum, then start from the generated nested `Free<Value>`. Use cofree instead to attach an annotation to every layer rather than leaving values at the leaves.
 
 ## Laws
 
