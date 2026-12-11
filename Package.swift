@@ -32,6 +32,16 @@ let package = Package(
                 .product(name: "Functor Base Macro", package: "functor"), .target(name: "Free"),
             ]
         ),
+        .testTarget(
+            name: "Free Macro Tests",
+            dependencies: [
+                .target(name: "Free Macro"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacroExpansion", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )
