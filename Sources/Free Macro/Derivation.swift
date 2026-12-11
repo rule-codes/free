@@ -2,7 +2,7 @@ import Algebra_Shape_Macro_Support
 public import SwiftSyntax
 import SwiftSyntaxBuilder
 
-public enum Derivation {}
+@frozen public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
@@ -11,7 +11,6 @@ extension Derivation {
         }
     }
 
-    /// Every failure of the derivation is an `Algebra.Shape.Failure` with the same description.
     private static func derive(_ declaration: EnumDeclSyntax) throws(Algebra.Shape.Failure) -> [DeclSyntax] {
         do {
             let variable = Algebra.Shape.Variable("Recursion")
@@ -35,7 +34,6 @@ extension Derivation {
                 \(raw: access)indirect enum Free<Value> {
                     \(raw: cases)
 
-                    /// Substitution, the canonical bind of the free carrier.
                     \(raw: access)func flatMap<Mapped>(_ transform: (Value) -> Free<Mapped>) -> Free<Mapped> {
                         switch self {
                         case .pure(let value): return transform(value)
@@ -45,7 +43,6 @@ extension Derivation {
                     \(raw: access)func map<Mapped>(_ transform: (Value) -> Mapped) -> Free<Mapped> {
                         flatMap { .pure(transform($0)) }
                     }
-                    /// The unique finite fold for the supplied generator and layer interpretations.
                     \(raw: access)func fold<Result>(pure: (Value) -> Result, suspend: (Base<Result>) -> Result) -> Result {
                         switch self {
                         case .pure(let value): return pure(value)
