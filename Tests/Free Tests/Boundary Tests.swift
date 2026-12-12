@@ -62,6 +62,23 @@ extension `Boundary Tests` {
         }
 
         @Test
+        func `flatMap with pure gives the same carrier`() {
+            let value = Tree.Free<Int>.suspend(.node(.suspend(.node(.pure(1), .suspend(.leaf))), .pure(2)))
+            #expect(describe(value.flatMap { .pure($0) }) == describe(value))
+        }
+
+        @Test
+        func `flatMap is associative`() {
+            let value = Tree.Free<Int>.suspend(.node(.pure(1), .suspend(.node(.pure(2), .suspend(.leaf)))))
+            let first: (Int) -> Tree.Free<Int> = { .suspend(.node(.pure($0), .pure($0 + 1))) }
+            let second: (Int) -> Tree.Free<Int> = { .suspend(.node(.suspend(.leaf), .pure($0 * 10))) }
+            #expect(
+                describe(value.flatMap(first).flatMap(second))
+                    == describe(value.flatMap { first($0).flatMap(second) })
+            )
+        }
+
+        @Test
         func `map reaches values under suspended layers`() {
             let value = Count.Free<Int>.suspend(.successor(.suspend(.successor(.pure(1)))))
             #expect(evaluate(value.map { $0 + 10 }) == 13)
