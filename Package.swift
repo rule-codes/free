@@ -18,7 +18,7 @@ let package = Package(
         .macro(
             name: "Free Macro",
             dependencies: [
-                .product(name: "Algebra Shape Macro Support", package: "algebra"),
+                .product(name: "Algebra Shape Syntax", package: "algebra"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
