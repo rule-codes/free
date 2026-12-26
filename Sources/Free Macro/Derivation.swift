@@ -2,7 +2,7 @@ import Algebra_Shape_Syntax
 public import SwiftSyntax
 import SwiftSyntaxBuilder
 
-@frozen public enum Derivation {}
+public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
