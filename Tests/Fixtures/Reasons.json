@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/Free Macro/Derivation.swift parsed unseen",
+    "digest": "c20658dedb52b700-eaf2968e55beed93",
+    "claim": "safe",
+    "reason": "DeclSyntax(stringLiteral:) takes every String: the parser of swift-syntax gives a tree for any text and marks what is wrong inside it. The text handed over is the #error line that expansion(of:) writes in this file, its message escaped by String(reflecting:), or the text of the enum Free written there.",
+    "writer": 9713
+  },
+  {
+    "place": "Sources/Free Macro/Macro.swift expansion unseen",
+    "digest": "2927b6b65d64ff66",
+    "claim": "safe",
+    "reason": "MacroExpansionErrorMessage(_:) stores the String it is given and tests nothing. The text handed over is the constant written at this place.",
+    "writer": 9713
+  }
+]

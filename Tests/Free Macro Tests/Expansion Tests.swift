@@ -53,6 +53,36 @@ extension `Expansion Tests` {
         }
 
         @Test
+        func `the expansion is the free carrier with flatMap, map, fold and joined`() {
+            let expected = """
+                public indirect enum Free<Value> {
+                    case pure(Value)
+                    case suspend(Base<Free<Value>>)
+
+                    public func flatMap<Mapped>(_ transform: (Value) -> Free<Mapped>) -> Free<Mapped> {
+                        switch self {
+                        case .pure(let value): return transform(value)
+                        case .suspend(let layer): return .suspend(layer.map { $0.flatMap(transform) })
+                        }
+                    }
+                    public func map<Mapped>(_ transform: (Value) -> Mapped) -> Free<Mapped> {
+                        flatMap { .pure(transform($0)) }
+                    }
+                    public func fold<Result>(pure: (Value) -> Result, suspend: (Base<Result>) -> Result) -> Result {
+                        switch self {
+                        case .pure(let value): return pure(value)
+                        case .suspend(let layer): return suspend(layer.map { $0.fold(pure: pure, suspend: suspend) })
+                        }
+                    }
+                    public func joined<Inner>() -> Free<Inner> where Value == Free<Inner> {
+                        flatMap { $0 }
+                    }
+                }
+                """
+            #expect(expansion("public indirect enum Natural { case zero; case successor(Natural) }") == expected)
+        }
+
+        @Test
         func `applying Free to anything other than an enum fails expansion`() throws {
             let group = try #require(declaration("struct Natural {}"))
             let attribute = AttributeSyntax(attributeName: IdentifierTypeSyntax(name: .identifier("Free")))
